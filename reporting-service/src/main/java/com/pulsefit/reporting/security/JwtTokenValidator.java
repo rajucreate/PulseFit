@@ -61,6 +61,9 @@ public class JwtTokenValidator {
       throw new IllegalArgumentException("Invalid memberId claim in token: " + rawMemberId);
     }
 
+    if (Boolean.TRUE.equals(claims.get("mustChangePassword", Boolean.class))) {
+      throw new IllegalArgumentException("Password change required");
+    }
     return new AuthenticatedUser(userId, email, role, memberId);
   }
 

@@ -10,4 +10,9 @@ public interface TrainerBootstrapClient {
   void bootstrap(@RequestBody BootstrapRequest request);
 
   record BootstrapRequest(String email, String name, Long facilityId) {}
+
+  @PostMapping("/api/trainers/internal/auto-assign")
+  void autoAssign(@RequestBody AssignRequest request);
+
+  record AssignRequest(Long memberId) {}
 }

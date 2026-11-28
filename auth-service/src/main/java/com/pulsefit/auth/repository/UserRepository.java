@@ -3,6 +3,7 @@ package com.pulsefit.auth.repository;
 import com.pulsefit.auth.model.Role;
 import com.pulsefit.auth.model.User;
 import jakarta.persistence.LockModeType;
+import java.util.List;
 import java.util.Optional;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Lock;
@@ -17,6 +18,18 @@ public interface UserRepository extends JpaRepository<User, Long> {
   Optional<User> findByEmailIgnoreCase(@Param("email") String email);
 
   boolean existsByEmail(String email);
+
+  boolean existsByUsernameIgnoreCase(String username);
+
+  boolean existsByPhone(String phone);
+
+  Optional<User> findByUsernameIgnoreCase(String username);
+
+  Optional<User> findByPhone(String phone);
+
+  List<User> findByRoleAndMustChangePasswordTrueOrderByCreatedAtDesc(Role role);
+
+  boolean existsByEmailIgnoreCase(String email);
 
   long countByRoleAndEnabled(Role role, boolean enabled);
 

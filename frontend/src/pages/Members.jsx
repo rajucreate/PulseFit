@@ -142,7 +142,7 @@ export default function Members() {
       ) : null}
       {loading ? <Spinner label="Loading members" /> : null}
       {!loading && isMember && !user.memberId ? (
-        <Empty title="No profile linked" text="Registering creates a profile automatically. A staff-created record can be claimed from the sign-in page." />
+        <Empty title="No profile linked" text="A new registration creates a member profile automatically. Ask the desk if this account should be linked to an existing record." />
       ) : null}
       {!loading && canManage ? (
         <div className="toolbar">

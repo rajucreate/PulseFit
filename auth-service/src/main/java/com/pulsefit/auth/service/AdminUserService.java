@@ -156,7 +156,8 @@ public class AdminUserService {
         user.getRole(),
         user.getMemberId(),
         user.isEnabled(),
-        user.getTokenVersion());
+        user.getTokenVersion(),
+        user.isMustChangePassword());
   }
 }
 

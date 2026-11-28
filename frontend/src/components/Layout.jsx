@@ -74,6 +74,7 @@ export default function Layout() {
   }
   if (user?.role === 'ADMIN') {
     links.push({ to: '/admin/analytics', label: 'Analytics', icon: 'analytics' });
+    links.push({ to: '/member-invitations', label: 'Member invitation', icon: 'members' });
     links.push({ to: '/invitations', label: 'Invitations', icon: 'members' });
     links.push({ to: '/team', label: 'Team', icon: 'team' });
     links.push({ to: '/audit', label: 'Audit log', icon: 'audit' });
@@ -116,7 +117,7 @@ export default function Layout() {
           </p>
           {minutes ? <p className="session-note">Session {minutes}</p> : null}
           <button type="button" className="btn btn-ghost" onClick={onLogout}>
-            Sign out
+            Log out
           </button>
         </div>
       </aside>

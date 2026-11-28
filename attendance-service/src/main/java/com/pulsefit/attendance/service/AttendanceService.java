@@ -6,11 +6,14 @@ import com.pulsefit.attendance.client.MemberLookupClient;
 import com.pulsefit.attendance.client.SubscriptionClient;
 import com.pulsefit.attendance.client.SubscriptionValidity;
 import com.pulsefit.attendance.dto.*;
+import com.pulsefit.attendance.exception.AttendanceWindowException;
 import com.pulsefit.attendance.exception.ResourceNotFoundException;
 import com.pulsefit.attendance.model.*;
 import com.pulsefit.attendance.repository.AttendanceRepository;
 import feign.FeignException;
+import java.time.LocalDate;
 import java.time.OffsetDateTime;
+import java.util.Comparator;
 import java.util.List;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -39,6 +42,10 @@ public class AttendanceService {
   }
 
   public AttendanceResponse checkIn(CheckInRequest request) {
+    String windowDenial = windowDenial(request.memberId());
+    if (windowDenial != null) {
+      throw new AttendanceWindowException(windowDenial);
+    }
     String facilityDenial = facilityDenial(request.facilityId());
     if (facilityDenial != null) {
       return response(save(request, null, AccessStatus.DENIED, facilityDenial));
@@ -61,6 +68,26 @@ public class AttendanceService {
       notifyGranted(saved);
     }
     return response(saved);
+  }
+
+  private String windowDenial(Long memberId) {
+    LocalDate today = LocalDate.now();
+    List<Attendance> grantedToday =
+        repository.findByMemberId(memberId).stream()
+            .filter(row -> row.getAccessStatus() == AccessStatus.GRANTED)
+            .filter(row -> row.getCheckInTime() != null && row.getCheckInTime().toLocalDate().equals(today))
+            .sorted(Comparator.comparing(Attendance::getCheckInTime))
+            .toList();
+    if (grantedToday.size() >= 2) {
+      return "Morning and evening attendance are already recorded for today.";
+    }
+    if (grantedToday.size() == 1) {
+      OffsetDateTime opens = grantedToday.get(0).getCheckInTime().plusHours(6);
+      if (OffsetDateTime.now().isBefore(opens)) {
+        return "Morning attendance is already recorded. Evening check-in opens after a 6-hour gap.";
+      }
+    }
+    return null;
   }
 
   private String facilityDenial(Long facilityId) {

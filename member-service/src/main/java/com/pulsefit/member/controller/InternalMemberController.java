@@ -2,6 +2,7 @@ package com.pulsefit.member.controller;
 
 import com.pulsefit.member.dto.MemberRequest;
 import com.pulsefit.member.dto.MemberResponse;
+import com.pulsefit.member.dto.RegisterMemberRequest;
 import com.pulsefit.member.service.MemberService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -37,6 +38,12 @@ public class InternalMemberController {
   @GetMapping("/{id}")
   public MemberResponse findById(@PathVariable Long id) {
     return service.findById(id);
+  }
+
+  @PostMapping("/register")
+  @ResponseStatus(HttpStatus.CREATED)
+  public MemberResponse registerInternal(@Valid @RequestBody RegisterMemberRequest request) {
+    return service.register(request);
   }
 
   @PostMapping("/create")

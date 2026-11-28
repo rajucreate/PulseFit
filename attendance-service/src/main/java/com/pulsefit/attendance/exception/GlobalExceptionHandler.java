@@ -20,6 +20,12 @@ public class GlobalExceptionHandler {
     return body(400, "Invalid request data");
   }
 
+  @ExceptionHandler(AttendanceWindowException.class)
+  @ResponseStatus(HttpStatus.CONFLICT)
+  Map<String, Object> window(AttendanceWindowException e) {
+    return body(409, e.getMessage());
+  }
+
   @ExceptionHandler(IllegalStateException.class)
   @ResponseStatus(HttpStatus.SERVICE_UNAVAILABLE)
   Map<String, Object> unavailable(IllegalStateException e) {

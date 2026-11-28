@@ -102,6 +102,15 @@ public class SecurityContextFilter implements WebFilter, Ordered {
                     "Token has been revoked or user account is disabled.");
               }
 
+              if (Boolean.TRUE.equals(claims.get("mustChangePassword", Boolean.class))
+                  && !allowedDuringPasswordChange(path, method)) {
+                return onError(
+                    exchange,
+                    HttpStatus.FORBIDDEN,
+                    "PASSWORD_CHANGE_REQUIRED",
+                    "Change your password before continuing.");
+              }
+
               // 5. Gateway Route Authorization
               if (!isAuthorized(path, method, role)) {
                 return onError(
@@ -124,9 +133,13 @@ public class SecurityContextFilter implements WebFilter, Ordered {
   }
 
   private boolean isPublicRoute(String path, HttpMethod method) {
+    if (path.equals("/actuator/health")
+        || path.startsWith("/actuator/health/")
+        || path.equals("/actuator/info")) {
+      return true;
+    }
     if (path.startsWith("/api/auth/register")
         || path.startsWith("/api/auth/login")
-        || path.startsWith("/api/auth/claim/")
         || path.startsWith("/api/auth/password/")
         || path.startsWith("/api/auth/invitations/preview")
         || path.startsWith("/api/auth/invitations/accept")) {
@@ -152,6 +165,10 @@ public class SecurityContextFilter implements WebFilter, Ordered {
     if (path.startsWith("/api/auth/users")
         || path.startsWith("/api/auth/invitations")
         || path.startsWith("/api/auth/audit-logs")
+    if (path.startsWith("/api/auth/users")
+        || path.startsWith("/api/auth/invitations")
+        || path.startsWith("/api/auth/audit-logs")
+        || path.startsWith("/api/auth/member-invitations")
         || path.startsWith("/api/reports/analytics")
         || (path.startsWith("/api/plans") && !HttpMethod.GET.equals(method))
         || (HttpMethod.DELETE.equals(method) && (path.startsWith("/api/members/") || path.startsWith("/api/subscriptions/")))) {
@@ -159,6 +176,9 @@ public class SecurityContextFilter implements WebFilter, Ordered {
     }
 
     boolean desk = "STAFF".equalsIgnoreCase(role) || "ADMIN".equalsIgnoreCase(role);
+    if (path.startsWith("/api/services")) {
+      return desk || "MEMBER".equalsIgnoreCase(role) || "TRAINEE".equalsIgnoreCase(role);
+    }
     if (path.startsWith("/api/reports")) {
       return desk;
     }
@@ -215,6 +235,12 @@ public class SecurityContextFilter implements WebFilter, Ordered {
     return true;
   }
 
+  private boolean allowedDuringPasswordChange(String path, HttpMethod method) {
+    if (HttpMethod.POST.equals(method) && "/api/auth/password-change".equals(path)) return true;
+    if (HttpMethod.POST.equals(method) && "/api/auth/logout".equals(path)) return true;
+    return HttpMethod.GET.equals(method) && "/api/auth/me".equals(path);
+  }
+
   private boolean traineeAllowed(String path, HttpMethod method) {
     if (!HttpMethod.GET.equals(method)) {
       return false;
@@ -226,6 +252,12 @@ public class SecurityContextFilter implements WebFilter, Ordered {
       return true;
     }
     if (path.equals("/api/trainers/me/roster")) {
+      return true;
+    }
+    if (path.equals("/api/services/status") || path.equals("/api/services/registry")) {
+      return true;
+    }
+    if (path.matches("/api/members/\\d+/subscriptions")) {
       return true;
     }
     if (path.matches("/api/subscriptions/member/\\d+")

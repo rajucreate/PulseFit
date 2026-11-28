@@ -14,8 +14,14 @@ public class User {
   @GeneratedValue(strategy = GenerationType.IDENTITY)
   private Long id;
 
-  @Column(nullable = false, unique = true)
+  @Column(unique = true)
   private String email;
+
+  @Column(unique = true, length = 20)
+  private String username;
+
+  @Column(unique = true, length = 10)
+  private String phone;
 
   @Column(nullable = false)
   private String passwordHash;
@@ -38,6 +44,18 @@ public class User {
 
   @Column(name = "token_version", nullable = false)
   private Long tokenVersion = 1L;
+
+  @Column(name = "must_change_password")
+  private Boolean mustChangePassword = false;
+
+  @Column(name = "initial_password_expires_at")
+  private LocalDateTime initialPasswordExpiresAt;
+
+  @Column(name = "failed_login_attempts")
+  private Integer failedLoginAttempts = 0;
+
+  @Column(name = "locked_until")
+  private LocalDateTime lockedUntil;
 
   @Column(nullable = false)
   private LocalDateTime createdAt;
@@ -88,6 +106,12 @@ public class User {
   public String getEmail() { return email; }
   public void setEmail(String email) { this.email = email; }
 
+  public String getUsername() { return username; }
+  public void setUsername(String username) { this.username = username; }
+
+  public String getPhone() { return phone; }
+  public void setPhone(String phone) { this.phone = phone; }
+
   public String getPasswordHash() { return passwordHash; }
   public void setPasswordHash(String passwordHash) { this.passwordHash = passwordHash; }
 
@@ -111,5 +135,19 @@ public class User {
 
   public LocalDateTime getCreatedAt() { return createdAt; }
   public LocalDateTime getUpdatedAt() { return updatedAt; }
+
+  public boolean isMustChangePassword() { return Boolean.TRUE.equals(mustChangePassword); }
+  public void setMustChangePassword(boolean mustChangePassword) { this.mustChangePassword = mustChangePassword; }
+
+  public LocalDateTime getInitialPasswordExpiresAt() { return initialPasswordExpiresAt; }
+  public void setInitialPasswordExpiresAt(LocalDateTime initialPasswordExpiresAt) {
+    this.initialPasswordExpiresAt = initialPasswordExpiresAt;
+  }
+
+  public int getFailedLoginAttempts() { return failedLoginAttempts == null ? 0 : failedLoginAttempts; }
+  public void setFailedLoginAttempts(int failedLoginAttempts) { this.failedLoginAttempts = failedLoginAttempts; }
+
+  public LocalDateTime getLockedUntil() { return lockedUntil; }
+  public void setLockedUntil(LocalDateTime lockedUntil) { this.lockedUntil = lockedUntil; }
 }
 

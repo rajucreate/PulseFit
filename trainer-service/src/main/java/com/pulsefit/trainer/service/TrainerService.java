@@ -24,6 +24,7 @@ import com.pulsefit.trainer.repository.AssignmentRepository;
 import com.pulsefit.trainer.repository.TrainerRepository;
 import feign.FeignException;
 import java.time.OffsetDateTime;
+import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -122,6 +123,9 @@ public class TrainerService {
     if (assignments.findByTrainerIdAndMemberId(trainerId, memberId).isPresent()) {
       throw new ConflictException("Member is already assigned to this trainer");
     }
+    if (assignments.countByTrainerId(trainerId) >= 5) {
+      throw new ConflictException("This trainee already has 5 members");
+    }
     TrainerAssignment saved =
         assignments.save(new TrainerAssignment(trainerId, memberId, OffsetDateTime.now()));
     return toAssignment(saved);
@@ -142,7 +146,39 @@ public class TrainerService {
   }
 
   public List<AssignmentResponse> trainersOfMember(Long memberId) {
-    return assignments.findByMemberId(memberId).stream().map(this::toAssignment).toList();
+    List<AssignmentResponse> current =
+        assignments.findByMemberId(memberId).stream().map(this::toAssignment).toList();
+    if (!current.isEmpty()) {
+      return current;
+    }
+    AssignmentResponse created = autoAssign(memberId);
+    return created == null ? List.of() : List.of(created);
+  }
+
+  @Transactional
+  public AssignmentResponse autoAssign(Long memberId) {
+    if (memberId == null) {
+      return null;
+    }
+    List<TrainerAssignment> existing = assignments.findByMemberId(memberId);
+    if (!existing.isEmpty()) {
+      return toAssignment(existing.get(0));
+    }
+    requireMember(memberId);
+    return trainers.findAll().stream()
+        .filter(trainer -> trainer.getStatus() == TrainerStatus.ACTIVE)
+        .filter(trainer -> trainer.getEmail() != null && !trainer.getEmail().isBlank())
+        .sorted(
+            Comparator.comparingLong((Trainer trainer) -> assignments.countByTrainerId(trainer.getId()))
+                .thenComparing(Trainer::getId, Comparator.nullsLast(Long::compareTo)))
+        .filter(trainer -> assignments.countByTrainerId(trainer.getId()) < 5)
+        .findFirst()
+        .map(
+            trainer ->
+                toAssignment(
+                    assignments.save(
+                        new TrainerAssignment(trainer.getId(), memberId, OffsetDateTime.now()))))
+        .orElse(null);
   }
 
   public boolean isAssigned(String email, Long memberId) {
@@ -214,7 +250,7 @@ public class TrainerService {
     }
     int added = 0;
     for (MemberView person : people) {
-      if (added >= 3 || person == null || person.id() == null || taken.contains(person.id())) {
+      if (added >= 5 || person == null || person.id() == null || taken.contains(person.id())) {
         continue;
       }
       if (person.email() != null && person.email().equalsIgnoreCase(trainerEmail)) {
