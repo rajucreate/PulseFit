@@ -1,0 +1,90 @@
+﻿[
+    {
+        "value":  [
+                      {
+                          "value":  "   npm help          ",
+                          "Count":  12
+                      },
+                      "  npm help",
+                      {
+                          "port":  8090,
+                          "pid":  28404,
+                          "name":  "mailer-service",
+                          "jar":  "server.js"
+                      },
+                      {
+                          "port":  8088,
+                          "pid":  12000,
+                          "name":  "trainer-service",
+                          "jar":  "trainer-service-0.0.1-SNAPSHOT.jar"
+                      },
+                      {
+                          "port":  8084,
+                          "pid":  0,
+                          "name":  "auth-service",
+                          "jar":  "already-running"
+                      },
+                      {
+                          "port":  8086,
+                          "pid":  0,
+                          "name":  "payment-service",
+                          "jar":  "already-running"
+                      }
+                  ],
+        "Count":  6
+    },
+    {
+        "port":  8090,
+        "pid":  28208,
+        "name":  "mailer-service",
+        "jar":  "server.js"
+    },
+    {
+        "port":  8761,
+        "pid":  0,
+        "name":  "eureka-server",
+        "jar":  "already-running"
+    },
+    {
+        "port":  8080,
+        "pid":  0,
+        "name":  "api-gateway",
+        "jar":  "already-running"
+    },
+    {
+        "port":  8081,
+        "pid":  0,
+        "name":  "member-service",
+        "jar":  "already-running"
+    },
+    {
+        "port":  8082,
+        "pid":  0,
+        "name":  "subscription-service",
+        "jar":  "already-running"
+    },
+    {
+        "port":  8083,
+        "pid":  0,
+        "name":  "attendance-service",
+        "jar":  "already-running"
+    },
+    {
+        "port":  8085,
+        "pid":  0,
+        "name":  "facility-service",
+        "jar":  "already-running"
+    },
+    {
+        "port":  8087,
+        "pid":  0,
+        "name":  "notification-service",
+        "jar":  "already-running"
+    },
+    {
+        "port":  8089,
+        "pid":  0,
+        "name":  "reporting-service",
+        "jar":  "already-running"
+    }
+]

@@ -1,0 +1,93 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-11-28T20:03:23.210+05:30  INFO 17788 --- [member-service] [           main] c.p.member.MemberServiceApplication      : Starting MemberServiceApplication v0.0.1-SNAPSHOT using Java 17.0.21.1 with PID 17788 (D:\PulseFit\member-service\target\member-service-0.0.1-SNAPSHOT.jar started by LENOVO in D:\PulseFit\member-service)
+2026-11-28T20:03:23.215+05:30  INFO 17788 --- [member-service] [           main] c.p.member.MemberServiceApplication      : No active profile set, falling back to 1 default profile: "default"
+2026-11-28T20:03:24.272+05:30  INFO 17788 --- [member-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-28T20:03:24.464+05:30  INFO 17788 --- [member-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 179 ms. Found 1 JPA repository interface.
+2026-11-28T20:03:24.789+05:30  INFO 17788 --- [member-service] [           main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=3257fd8f-b525-356b-be64-aed0077a8a8d
+2026-11-28T20:03:25.027+05:30  WARN 17788 --- [member-service] [           main] trationDelegate$BeanPostProcessorChecker : Bean 'org.springframework.cloud.client.loadbalancer.LoadBalancerAutoConfiguration$DeferringLoadBalancerInterceptorConfig' of type [org.springframework.cloud.client.loadbalancer.LoadBalancerAutoConfiguration$DeferringLoadBalancerInterceptorConfig] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). The currently created BeanPostProcessor [lbRestClientPostProcessor] is declared through a non-static factory method on that class; consider declaring it as static instead.
+2026-11-28T20:03:25.036+05:30  WARN 17788 --- [member-service] [           main] trationDelegate$BeanPostProcessorChecker : Bean 'deferringLoadBalancerInterceptor' of type [org.springframework.cloud.client.loadbalancer.DeferringLoadBalancerInterceptor] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). Is this bean getting eagerly injected/applied to a currently created BeanPostProcessor [lbRestClientPostProcessor]? Check the corresponding BeanPostProcessor declaration and its dependencies/advisors. If this bean does not have to be post-processed, declare it with ROLE_INFRASTRUCTURE.
+2026-11-28T20:03:25.365+05:30  INFO 17788 --- [member-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8081 (http)
+2026-11-28T20:03:25.386+05:30  INFO 17788 --- [member-service] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-28T20:03:25.387+05:30  INFO 17788 --- [member-service] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.31]
+2026-11-28T20:03:25.428+05:30  INFO 17788 --- [member-service] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-11-28T20:03:25.429+05:30  INFO 17788 --- [member-service] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2158 ms
+2026-11-28T20:03:25.613+05:30  INFO 17788 --- [member-service] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-11-28T20:03:25.718+05:30  INFO 17788 --- [member-service] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.3.Final
+2026-11-28T20:03:25.765+05:30  INFO 17788 --- [member-service] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-11-28T20:03:26.160+05:30  INFO 17788 --- [member-service] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-28T20:03:26.217+05:30  INFO 17788 --- [member-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-11-28T20:03:27.285+05:30  INFO 17788 --- [member-service] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@538e74fc
+2026-11-28T20:03:27.289+05:30  INFO 17788 --- [member-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-11-28T20:03:28.578+05:30  INFO 17788 --- [member-service] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-11-28T20:03:28.792+05:30  INFO 17788 --- [member-service] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-28T20:03:29.928+05:30  INFO 17788 --- [member-service] [           main] o.s.c.openfeign.FeignClientFactoryBean   : For 'TRAINER-SERVICE' URL not provided. Will try picking an instance via load-balancing.
+2026-11-28T20:03:30.096+05:30  WARN 17788 --- [member-service] [           main] .s.s.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: ab60e3ce-b995-4724-864c-92807196a3c7
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-11-28T20:03:30.141+05:30  INFO 17788 --- [member-service] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-11-28T20:03:31.416+05:30  INFO 17788 --- [member-service] [           main] DiscoveryClientOptionalArgsConfiguration : Eureka HTTP Client uses RestTemplate.
+2026-11-28T20:03:31.463+05:30  WARN 17788 --- [member-service] [           main] iguration$LoadBalancerCaffeineWarnLogger : Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
+2026-11-28T20:03:31.520+05:30  INFO 17788 --- [member-service] [           main] o.s.c.n.eureka.InstanceInfoFactory       : Setting initial instance status as: STARTING
+2026-11-28T20:03:31.573+05:30  INFO 17788 --- [member-service] [           main] com.netflix.discovery.DiscoveryClient    : Initializing Eureka in region us-east-1
+2026-11-28T20:03:31.586+05:30  INFO 17788 --- [member-service] [           main] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-11-28T20:03:31.594+05:30  INFO 17788 --- [member-service] [           main] com.netflix.discovery.DiscoveryClient    : Disable delta property : false
+2026-11-28T20:03:31.605+05:30  INFO 17788 --- [member-service] [           main] com.netflix.discovery.DiscoveryClient    : Single vip registry refresh property : null
+2026-11-28T20:03:31.605+05:30  INFO 17788 --- [member-service] [           main] com.netflix.discovery.DiscoveryClient    : Force full registry fetch : false
+2026-11-28T20:03:31.605+05:30  INFO 17788 --- [member-service] [           main] com.netflix.discovery.DiscoveryClient    : Application is null : false
+2026-11-28T20:03:31.605+05:30  INFO 17788 --- [member-service] [           main] com.netflix.discovery.DiscoveryClient    : Registered Applications size is zero : true
+2026-11-28T20:03:31.605+05:30  INFO 17788 --- [member-service] [           main] com.netflix.discovery.DiscoveryClient    : Application version is -1: true
+2026-11-28T20:03:31.605+05:30  INFO 17788 --- [member-service] [           main] com.netflix.discovery.DiscoveryClient    : Getting all instance registry info from the eureka server
+2026-11-28T20:03:32.330+05:30  INFO 17788 --- [member-service] [           main] com.netflix.discovery.DiscoveryClient    : The response status is 200
+2026-11-28T20:03:32.332+05:30  INFO 17788 --- [member-service] [           main] com.netflix.discovery.DiscoveryClient    : Starting heartbeat executor: renew interval is: 30
+2026-11-28T20:03:32.332+05:30  INFO 17788 --- [member-service] [           main] c.n.discovery.InstanceInfoReplicator     : InstanceInfoReplicator onDemand update allowed rate per min is 4
+2026-11-28T20:03:32.337+05:30  INFO 17788 --- [member-service] [           main] com.netflix.discovery.DiscoveryClient    : Discovery Client initialized at timestamp 1795876412337 with initial instances count: 0
+2026-11-28T20:03:32.339+05:30  INFO 17788 --- [member-service] [           main] o.s.c.n.e.s.EurekaServiceRegistry        : Registering application MEMBER-SERVICE with eureka with status UP
+2026-11-28T20:03:32.339+05:30  INFO 17788 --- [member-service] [           main] com.netflix.discovery.DiscoveryClient    : Saw local status change event StatusChangeEvent [timestamp=1795876412339, current=UP, previous=STARTING]
+2026-11-28T20:03:32.345+05:30  INFO 17788 --- [member-service] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_MEMBER-SERVICE/10.136.12.208:member-service:8081: registering service...
+2026-11-28T20:03:32.373+05:30  INFO 17788 --- [member-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8081 (http) with context path '/'
+2026-11-28T20:03:32.375+05:30  INFO 17788 --- [member-service] [           main] .s.c.n.e.s.EurekaAutoServiceRegistration : Updating port to 8081
+2026-11-28T20:03:32.547+05:30  INFO 17788 --- [member-service] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_MEMBER-SERVICE/10.136.12.208:member-service:8081 - registration status: 204
+2026-11-28T20:03:32.589+05:30  INFO 17788 --- [member-service] [           main] c.p.member.MemberServiceApplication      : Started MemberServiceApplication in 10.14 seconds (process running for 10.741)
+2026-11-28T20:04:02.341+05:30  INFO 17788 --- [member-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Disable delta property : false
+2026-11-28T20:04:02.344+05:30  INFO 17788 --- [member-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Single vip registry refresh property : null
+2026-11-28T20:04:02.346+05:30  INFO 17788 --- [member-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Force full registry fetch : false
+2026-11-28T20:04:02.349+05:30  INFO 17788 --- [member-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Application is null : false
+2026-11-28T20:04:02.349+05:30  INFO 17788 --- [member-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Registered Applications size is zero : true
+2026-11-28T20:04:02.350+05:30  INFO 17788 --- [member-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Application version is -1: false
+2026-11-28T20:04:02.350+05:30  INFO 17788 --- [member-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Getting all instance registry info from the eureka server
+2026-11-28T20:04:02.366+05:30  INFO 17788 --- [member-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : The response status is 200
+2026-11-28T20:08:31.616+05:30  INFO 17788 --- [member-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-11-28T20:13:31.636+05:30  INFO 17788 --- [member-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-11-28T20:18:31.646+05:30  INFO 17788 --- [member-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-11-28T20:23:31.652+05:30  INFO 17788 --- [member-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-11-28T20:28:31.658+05:30  INFO 17788 --- [member-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-11-28T20:33:31.677+05:30  INFO 17788 --- [member-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-11-28T20:38:31.687+05:30  INFO 17788 --- [member-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-11-28T20:43:31.704+05:30  INFO 17788 --- [member-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-11-28T20:48:31.723+05:30  INFO 17788 --- [member-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-11-28T20:53:31.734+05:30  INFO 17788 --- [member-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-11-28T20:58:31.779+05:30  INFO 17788 --- [member-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-11-28T21:03:31.807+05:30  INFO 17788 --- [member-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-11-28T21:08:31.823+05:30  INFO 17788 --- [member-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-11-28T21:13:31.843+05:30  INFO 17788 --- [member-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-11-28T21:18:31.855+05:30  INFO 17788 --- [member-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-11-28T21:23:31.873+05:30  INFO 17788 --- [member-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-11-28T21:28:31.892+05:30  INFO 17788 --- [member-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-11-28T21:33:31.907+05:30  INFO 17788 --- [member-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-11-28T21:38:31.933+05:30  INFO 17788 --- [member-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-11-28T21:43:31.959+05:30  INFO 17788 --- [member-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-11-28T21:48:31.984+05:30  INFO 17788 --- [member-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-11-28T21:53:32.010+05:30  INFO 17788 --- [member-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-11-28T21:58:32.022+05:30  INFO 17788 --- [member-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration

@@ -1,0 +1,74 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-11-28T21:02:50.580+05:30  INFO 30452 --- [facility-service] [           main] c.p.facility.FacilityServiceApplication  : Starting FacilityServiceApplication v0.0.1-SNAPSHOT using Java 17.0.21.1 with PID 30452 (D:\PulseFit\facility-service\target\facility-service-0.0.1-SNAPSHOT.jar started by LENOVO in D:\PulseFit\facility-service)
+2026-11-28T21:02:50.584+05:30  INFO 30452 --- [facility-service] [           main] c.p.facility.FacilityServiceApplication  : No active profile set, falling back to 1 default profile: "default"
+2026-11-28T21:02:51.977+05:30  INFO 30452 --- [facility-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-28T21:02:52.200+05:30  INFO 30452 --- [facility-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 204 ms. Found 1 JPA repository interface.
+2026-11-28T21:02:52.536+05:30  INFO 30452 --- [facility-service] [           main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=685afa8a-bcc9-3d2a-a743-28265590eba5
+2026-11-28T21:02:52.959+05:30  WARN 30452 --- [facility-service] [           main] trationDelegate$BeanPostProcessorChecker : Bean 'org.springframework.cloud.client.loadbalancer.LoadBalancerAutoConfiguration$DeferringLoadBalancerInterceptorConfig' of type [org.springframework.cloud.client.loadbalancer.LoadBalancerAutoConfiguration$DeferringLoadBalancerInterceptorConfig] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). The currently created BeanPostProcessor [lbRestClientPostProcessor] is declared through a non-static factory method on that class; consider declaring it as static instead.
+2026-11-28T21:02:52.971+05:30  WARN 30452 --- [facility-service] [           main] trationDelegate$BeanPostProcessorChecker : Bean 'deferringLoadBalancerInterceptor' of type [org.springframework.cloud.client.loadbalancer.DeferringLoadBalancerInterceptor] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). Is this bean getting eagerly injected/applied to a currently created BeanPostProcessor [lbRestClientPostProcessor]? Check the corresponding BeanPostProcessor declaration and its dependencies/advisors. If this bean does not have to be post-processed, declare it with ROLE_INFRASTRUCTURE.
+2026-11-28T21:02:53.397+05:30  INFO 30452 --- [facility-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8085 (http)
+2026-11-28T21:02:53.414+05:30  INFO 30452 --- [facility-service] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-28T21:02:53.415+05:30  INFO 30452 --- [facility-service] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.31]
+2026-11-28T21:02:53.473+05:30  INFO 30452 --- [facility-service] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-11-28T21:02:53.476+05:30  INFO 30452 --- [facility-service] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2823 ms
+2026-11-28T21:02:54.040+05:30  INFO 30452 --- [facility-service] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-11-28T21:02:54.142+05:30  INFO 30452 --- [facility-service] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.3.Final
+2026-11-28T21:02:54.203+05:30  INFO 30452 --- [facility-service] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-11-28T21:02:54.707+05:30  INFO 30452 --- [facility-service] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-28T21:02:54.763+05:30  INFO 30452 --- [facility-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-11-28T21:02:55.114+05:30  INFO 30452 --- [facility-service] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@3be50b2c
+2026-11-28T21:02:55.119+05:30  INFO 30452 --- [facility-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-11-28T21:02:56.457+05:30  INFO 30452 --- [facility-service] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-11-28T21:02:56.649+05:30  INFO 30452 --- [facility-service] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-28T21:02:57.155+05:30  INFO 30452 --- [facility-service] [           main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-11-28T21:02:58.409+05:30  WARN 30452 --- [facility-service] [           main] .s.s.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: 7cd2709a-82d1-436e-a78f-639d3558c5c8
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-11-28T21:02:58.485+05:30  INFO 30452 --- [facility-service] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-11-28T21:02:59.790+05:30  INFO 30452 --- [facility-service] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-11-28T21:03:01.325+05:30  INFO 30452 --- [facility-service] [           main] DiscoveryClientOptionalArgsConfiguration : Eureka HTTP Client uses RestTemplate.
+2026-11-28T21:03:01.469+05:30  WARN 30452 --- [facility-service] [           main] iguration$LoadBalancerCaffeineWarnLogger : Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
+2026-11-28T21:03:01.596+05:30  INFO 30452 --- [facility-service] [           main] o.s.c.n.eureka.InstanceInfoFactory       : Setting initial instance status as: STARTING
+2026-11-28T21:03:01.678+05:30  INFO 30452 --- [facility-service] [           main] com.netflix.discovery.DiscoveryClient    : Initializing Eureka in region us-east-1
+2026-11-28T21:03:01.689+05:30  INFO 30452 --- [facility-service] [           main] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-11-28T21:03:01.711+05:30  INFO 30452 --- [facility-service] [           main] com.netflix.discovery.DiscoveryClient    : Disable delta property : false
+2026-11-28T21:03:01.712+05:30  INFO 30452 --- [facility-service] [           main] com.netflix.discovery.DiscoveryClient    : Single vip registry refresh property : null
+2026-11-28T21:03:01.713+05:30  INFO 30452 --- [facility-service] [           main] com.netflix.discovery.DiscoveryClient    : Force full registry fetch : false
+2026-11-28T21:03:01.713+05:30  INFO 30452 --- [facility-service] [           main] com.netflix.discovery.DiscoveryClient    : Application is null : false
+2026-11-28T21:03:01.714+05:30  INFO 30452 --- [facility-service] [           main] com.netflix.discovery.DiscoveryClient    : Registered Applications size is zero : true
+2026-11-28T21:03:01.714+05:30  INFO 30452 --- [facility-service] [           main] com.netflix.discovery.DiscoveryClient    : Application version is -1: true
+2026-11-28T21:03:01.715+05:30  INFO 30452 --- [facility-service] [           main] com.netflix.discovery.DiscoveryClient    : Getting all instance registry info from the eureka server
+2026-11-28T21:03:02.557+05:30  INFO 30452 --- [facility-service] [           main] com.netflix.discovery.DiscoveryClient    : The response status is 200
+2026-11-28T21:03:02.561+05:30  INFO 30452 --- [facility-service] [           main] com.netflix.discovery.DiscoveryClient    : Starting heartbeat executor: renew interval is: 30
+2026-11-28T21:03:02.566+05:30  INFO 30452 --- [facility-service] [           main] c.n.discovery.InstanceInfoReplicator     : InstanceInfoReplicator onDemand update allowed rate per min is 4
+2026-11-28T21:03:02.569+05:30  INFO 30452 --- [facility-service] [           main] com.netflix.discovery.DiscoveryClient    : Discovery Client initialized at timestamp 1795879982568 with initial instances count: 6
+2026-11-28T21:03:02.579+05:30  INFO 30452 --- [facility-service] [           main] o.s.c.n.e.s.EurekaServiceRegistry        : Registering application FACILITY-SERVICE with eureka with status UP
+2026-11-28T21:03:02.581+05:30  INFO 30452 --- [facility-service] [           main] com.netflix.discovery.DiscoveryClient    : Saw local status change event StatusChangeEvent [timestamp=1795879982581, current=UP, previous=STARTING]
+2026-11-28T21:03:02.585+05:30  INFO 30452 --- [facility-service] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_FACILITY-SERVICE/10.136.12.208:facility-service:8085: registering service...
+2026-11-28T21:03:02.633+05:30  INFO 30452 --- [facility-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8085 (http) with context path '/'
+2026-11-28T21:03:02.635+05:30  INFO 30452 --- [facility-service] [           main] .s.c.n.e.s.EurekaAutoServiceRegistration : Updating port to 8085
+2026-11-28T21:03:02.680+05:30  INFO 30452 --- [facility-service] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_FACILITY-SERVICE/10.136.12.208:facility-service:8085 - registration status: 204
+2026-11-28T21:03:02.966+05:30  INFO 30452 --- [facility-service] [           main] c.p.facility.FacilityServiceApplication  : Started FacilityServiceApplication in 13.085 seconds (process running for 13.692)
+2026-11-28T21:08:01.722+05:30  INFO 30452 --- [facility-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-11-28T21:13:01.744+05:30  INFO 30452 --- [facility-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-11-28T21:18:01.759+05:30  INFO 30452 --- [facility-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-11-28T21:23:01.787+05:30  INFO 30452 --- [facility-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-11-28T21:28:01.822+05:30  INFO 30452 --- [facility-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-11-28T21:33:01.853+05:30  INFO 30452 --- [facility-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-11-28T21:38:01.869+05:30  INFO 30452 --- [facility-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-11-28T21:43:01.897+05:30  INFO 30452 --- [facility-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-11-28T21:48:01.905+05:30  INFO 30452 --- [facility-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-11-28T21:53:01.917+05:30  INFO 30452 --- [facility-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-11-28T21:58:01.937+05:30  INFO 30452 --- [facility-service] [rap-executor-%d] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
