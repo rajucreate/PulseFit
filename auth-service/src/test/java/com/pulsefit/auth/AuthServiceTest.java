@@ -4,7 +4,6 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.*;
 
-import com.pulsefit.auth.client.CreateMemberRequest;
 import com.pulsefit.auth.client.MemberDto;
 import com.pulsefit.auth.client.MemberServiceClient;
 import com.pulsefit.auth.dto.*;
@@ -16,6 +15,7 @@ import com.pulsefit.auth.security.JwtTokenProvider;
 import com.pulsefit.auth.service.AuditLogService;
 import com.pulsefit.auth.service.AuthService;
 import feign.FeignException;
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.OffsetDateTime;
 import java.util.Optional;
@@ -55,11 +55,84 @@ class AuthServiceTest {
   }
 
   @Test
-  void register_PublicSignupIsClosed() {
+  void register_CreatesAccountAndHashesPassword() {
     RegisterRequest req =
-        new RegisterRequest("new.user@pulsefit.com", "Password123!", "John", "Doe", "555-1234", "1990-01-01");
+        new RegisterRequest(
+            "ada_fit",
+            "Ada Lovelace",
+            "9876543210",
+            "ada@pulsefit.com",
+            LocalDate.of(1990, 1, 1),
+            "FEMALE",
+            new BigDecimal("170"),
+            new BigDecimal("60"),
+            "Password123!");
+    when(userRepository.existsByUsernameIgnoreCase("ada_fit")).thenReturn(false);
+    when(userRepository.existsByPhone("9876543210")).thenReturn(false);
+    when(userRepository.existsByEmailIgnoreCase("ada@pulsefit.com")).thenReturn(false);
+    when(passwordEncoder.encode("Password123!")).thenReturn("hashed");
+    when(memberServiceClient.registerMember(any()))
+        .thenReturn(
+            new MemberDto(
+                9L,
+                "Ada Lovelace",
+                "ada@pulsefit.com",
+                "9876543210",
+                LocalDate.of(1990, 1, 1),
+                "ACTIVE",
+                OffsetDateTime.now()));
+    when(userRepository.save(any(User.class))).thenAnswer(invocation -> {
+      User saved = invocation.getArgument(0);
+      saved.setId(3L);
+      return saved;
+    });
 
-    assertThrows(ForbiddenException.class, () -> authService.register(req, "127.0.0.1"));
+    AuthResponse response = authService.register(req, "127.0.0.1");
+
+    assertEquals(Role.MEMBER, response.user().role());
+    assertEquals(9L, response.user().memberId());
+    verify(passwordEncoder).encode("Password123!");
+    verify(userRepository).save(argThat(user -> "hashed".equals(user.getPasswordHash()) && "ada_fit".equals(user.getUsername())));
+  }
+
+  @Test
+  void register_DuplicateUsernameRejected() {
+    RegisterRequest req =
+        new RegisterRequest(
+            "ada_fit",
+            "Ada Lovelace",
+            "9876543210",
+            null,
+            LocalDate.of(1990, 1, 1),
+            null,
+            new BigDecimal("170"),
+            new BigDecimal("60"),
+            "Password123!");
+    when(userRepository.existsByUsernameIgnoreCase("ada_fit")).thenReturn(true);
+
+    assertThrows(ConflictException.class, () -> authService.register(req, "127.0.0.1"));
+    verify(userRepository, never()).save(any());
+    verify(memberServiceClient, never()).registerMember(any());
+  }
+
+  @Test
+  void register_DuplicatePhoneRejected() {
+    RegisterRequest req =
+        new RegisterRequest(
+            "ada_fit",
+            "Ada Lovelace",
+            "9876543210",
+            null,
+            LocalDate.of(1990, 1, 1),
+            null,
+            new BigDecimal("170"),
+            new BigDecimal("60"),
+            "Password123!");
+    when(userRepository.existsByUsernameIgnoreCase("ada_fit")).thenReturn(false);
+    when(userRepository.existsByPhone("9876543210")).thenReturn(true);
+
+    ConflictException ex = assertThrows(ConflictException.class, () -> authService.register(req, "127.0.0.1"));
+    assertEquals("Phone number is already registered", ex.getMessage());
     verify(userRepository, never()).save(any());
   }
 

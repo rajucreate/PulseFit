@@ -62,12 +62,15 @@ public class JwtTokenProvider {
         .issuer(issuer)
         .audience().add(audience).and()
         .subject(user.getId().toString())
-        .claim("email", user.getEmail())
         .claim("role", user.getRole().name())
         .claim("ver", user.getTokenVersion())
         .issuedAt(now)
         .expiration(expiry)
         .signWith(privateKey, Jwts.SIG.RS256);
+
+    if (user.getEmail() != null) {
+      builder.claim("email", user.getEmail());
+    }
 
     if (user.getMemberId() != null) {
       builder.claim("memberId", user.getMemberId());

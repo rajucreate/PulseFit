@@ -4,11 +4,11 @@ import Layout from './components/Layout';
 import Attendance from './pages/Attendance';
 import Audit from './pages/Audit';
 import AcceptInvite from './pages/AcceptInvite';
-import Claim from './pages/Claim';
 import Dashboard from './pages/Dashboard';
 import ForgotPassword from './pages/ForgotPassword';
 import Invitations from './pages/Invitations';
 import Login from './pages/Login';
+import Register from './pages/Register';
 import Members from './pages/Members';
 import Plans from './pages/Plans';
 import ResetPassword from './pages/ResetPassword';
@@ -45,11 +45,11 @@ export default function App() {
   return (
     <Routes>
       <Route path="/login" element={<GuestOnly><Login /></GuestOnly>} />
-      <Route path="/register" element={<Navigate to="/login" replace />} />
+      <Route path="/register" element={<GuestOnly><Register /></GuestOnly>} />
       <Route path="/forgot" element={<GuestOnly><ForgotPassword /></GuestOnly>} />
       <Route path="/reset/:token" element={<ResetPassword />} />
       <Route path="/invite/:token" element={<AcceptInvite />} />
-      <Route path="/claim" element={<GuestOnly><Claim /></GuestOnly>} />
+      <Route path="/claim" element={<Navigate to="/register" replace />} />
       <Route
         element={
           <RequireAuth>

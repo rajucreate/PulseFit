@@ -131,7 +131,6 @@ public class SecurityContextFilter implements WebFilter, Ordered {
     }
     if (path.startsWith("/api/auth/register")
         || path.startsWith("/api/auth/login")
-        || path.startsWith("/api/auth/claim/")
         || path.startsWith("/api/auth/password/")
         || path.startsWith("/api/auth/invitations/preview")
         || path.startsWith("/api/auth/invitations/accept")) {

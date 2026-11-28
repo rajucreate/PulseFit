@@ -18,6 +18,16 @@ public interface UserRepository extends JpaRepository<User, Long> {
 
   boolean existsByEmail(String email);
 
+  boolean existsByUsernameIgnoreCase(String username);
+
+  boolean existsByPhone(String phone);
+
+  Optional<User> findByUsernameIgnoreCase(String username);
+
+  Optional<User> findByPhone(String phone);
+
+  boolean existsByEmailIgnoreCase(String email);
+
   long countByRoleAndEnabled(Role role, boolean enabled);
 
   @Lock(LockModeType.PESSIMISTIC_WRITE)

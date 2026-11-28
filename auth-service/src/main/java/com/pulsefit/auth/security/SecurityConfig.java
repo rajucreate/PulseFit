@@ -39,7 +39,6 @@ public class SecurityConfig {
                         "/actuator/info",
                         "/api/auth/register",
                         "/api/auth/login",
-                        "/api/auth/claim/**",
                         "/api/auth/invitations/preview",
                         "/api/auth/invitations/accept",
                         "/api/auth/password/**",

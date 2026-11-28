@@ -1,6 +1,7 @@
 package com.pulsefit.member.model;
 
 import jakarta.persistence.*;
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.OffsetDateTime;
 
@@ -16,7 +17,7 @@ public class Member {
   @Column(nullable = false)
   private String name;
 
-  @Column(nullable = false, unique = true)
+  @Column(unique = true)
   private String email;
 
   @Column(nullable = false)
@@ -27,6 +28,17 @@ public class Member {
   @Enumerated(EnumType.STRING)
   @Column(nullable = false)
   private MemberStatus status;
+
+  private String gender;
+
+  @Column(name = "height_cm", precision = 5, scale = 1)
+  private BigDecimal heightCm;
+
+  @Column(name = "weight_kg", precision = 5, scale = 1)
+  private BigDecimal weightKg;
+
+  @Column(precision = 4, scale = 1)
+  private BigDecimal bmi;
 
   @Column(nullable = false, updatable = false)
   private OffsetDateTime createdAt;
@@ -76,6 +88,22 @@ public class Member {
     return createdAt;
   }
 
+  public String getGender() {
+    return gender;
+  }
+
+  public BigDecimal getHeightCm() {
+    return heightCm;
+  }
+
+  public BigDecimal getWeightKg() {
+    return weightKg;
+  }
+
+  public BigDecimal getBmi() {
+    return bmi;
+  }
+
   public void update(
       String name, String email, String contact, LocalDate dateOfBirth, MemberStatus status) {
     this.name = name;
@@ -83,5 +111,12 @@ public class Member {
     this.contact = contact;
     this.dateOfBirth = dateOfBirth;
     this.status = status;
+  }
+
+  public void applyBodyMetrics(String gender, BigDecimal heightCm, BigDecimal weightKg, BigDecimal bmi) {
+    this.gender = gender;
+    this.heightCm = heightCm;
+    this.weightKg = weightKg;
+    this.bmi = bmi;
   }
 }

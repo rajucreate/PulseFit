@@ -61,7 +61,13 @@ export default function Subscriptions() {
   }
 
   function memberName(id) {
-    return members.find((member) => member.id === id)?.name || `Member ${id}`;
+    const member = members.find((item) => item.id === id);
+    if (!member) return 'Unknown member';
+    const name = (member.name || '').trim();
+    const email = (member.email || '').trim();
+    if (name && !/^member\s+\d+$/i.test(name)) return email ? `${name} · ${email}` : name;
+    if (email) return email;
+    return name || 'Unknown member';
   }
 
   function openEdit(row) {
@@ -161,7 +167,7 @@ export default function Subscriptions() {
               ) : (
                 <select value={form.memberId} onChange={(e) => setForm({ ...form, memberId: e.target.value })} required>
                   {members.map((member) => (
-                    <option key={member.id} value={member.id}>{member.name} (#{member.id})</option>
+                    <option key={member.id} value={member.id}>{memberName(member.id)}</option>
                   ))}
                 </select>
               )}

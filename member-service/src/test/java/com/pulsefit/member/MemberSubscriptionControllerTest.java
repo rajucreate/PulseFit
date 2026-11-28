@@ -50,7 +50,7 @@ class MemberSubscriptionControllerTest {
     when(members.findById(42L))
         .thenReturn(
             new MemberResponse(
-                42L, "Ada", "ada@pulsefit.com", "555", null, MemberStatus.ACTIVE, OffsetDateTime.now()));
+                42L, "Ada", "ada@pulsefit.com", "555", null, MemberStatus.ACTIVE, OffsetDateTime.now(), null, null, null, null));
     when(subscriptions.byMember(42L))
         .thenReturn(List.of(new SubscriptionView(1L, 42L, 2L, LocalDate.now(), LocalDate.now().plusDays(30), "PENDING")));
 
@@ -67,7 +67,7 @@ class MemberSubscriptionControllerTest {
     when(members.findById(99L))
         .thenReturn(
             new MemberResponse(
-                99L, "Other", "other@pulsefit.com", "555", null, MemberStatus.ACTIVE, OffsetDateTime.now()));
+                99L, "Other", "other@pulsefit.com", "555", null, MemberStatus.ACTIVE, OffsetDateTime.now(), null, null, null, null));
 
     assertThrows(AccessDeniedException.class, () -> controller.list(99L, auth));
     verify(subscriptions, never()).byMember(anyLong());
@@ -82,7 +82,7 @@ class MemberSubscriptionControllerTest {
     when(members.findById(42L))
         .thenReturn(
             new MemberResponse(
-                42L, "Ada", "ada@pulsefit.com", "555", null, MemberStatus.ACTIVE, OffsetDateTime.now()));
+                42L, "Ada", "ada@pulsefit.com", "555", null, MemberStatus.ACTIVE, OffsetDateTime.now(), null, null, null, null));
 
     AssignSubscriptionBody body =
         new AssignSubscriptionBody(2L, LocalDate.now(), LocalDate.now().plusDays(30), "ACTIVE");

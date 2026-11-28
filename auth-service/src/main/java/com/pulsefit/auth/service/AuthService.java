@@ -1,12 +1,15 @@
 package com.pulsefit.auth.service;
 
 import com.pulsefit.auth.client.MemberServiceClient;
+import com.pulsefit.auth.client.RegisterMemberRequest;
 import com.pulsefit.auth.dto.*;
 import com.pulsefit.auth.exception.*;
 import com.pulsefit.auth.model.Role;
 import com.pulsefit.auth.model.User;
 import com.pulsefit.auth.repository.UserRepository;
 import com.pulsefit.auth.security.JwtTokenProvider;
+import feign.FeignException;
+import java.util.Optional;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -35,19 +38,84 @@ public class AuthService {
 
   @Transactional
   public AuthResponse register(RegisterRequest request, String ipAddress) {
+    String username = request.username().trim();
+    String phone = request.phone().trim();
+    String email = blankToNull(request.email());
+    String fullName = request.fullName().trim();
+    String auditId = email != null ? email : username;
+
+    if (userRepository.existsByUsernameIgnoreCase(username)) {
+      throw failRegister(auditId, ipAddress, "Username is already taken");
+    }
+    if (userRepository.existsByPhone(phone)) {
+      throw failRegister(auditId, ipAddress, "Phone number is already registered");
+    }
+    if (email != null && userRepository.existsByEmailIgnoreCase(email)) {
+      throw failRegister(auditId, ipAddress, "Email is already registered");
+    }
+
+    com.pulsefit.auth.client.MemberDto member;
+    try {
+      member =
+          memberServiceClient.registerMember(
+              new RegisterMemberRequest(
+                  fullName,
+                  email,
+                  phone,
+                  request.dateOfBirth(),
+                  blankToNull(request.gender()),
+                  request.heightCm(),
+                  request.weightKg()));
+    } catch (FeignException ex) {
+      String message = ex.contentUTF8();
+      if (message != null && message.toLowerCase().contains("phone")) {
+        throw failRegister(auditId, ipAddress, "Phone number is already registered");
+      }
+      if (message != null && message.toLowerCase().contains("email")) {
+        throw failRegister(auditId, ipAddress, "Email is already registered");
+      }
+      throw new ServiceUnavailableException("Member profile could not be created. Try again shortly.");
+    }
+
+    String[] names = splitName(fullName);
+    User user =
+        new User(
+            email,
+            passwordEncoder.encode(request.password()),
+            names[0],
+            names[1],
+            Role.MEMBER,
+            member.id());
+    user.setUsername(username);
+    user.setPhone(phone);
+    userRepository.save(user);
+
     auditLogService.log(
-        null, request.email(), ipAddress, "REGISTER", null, request.email(),
-        "Public registration is closed", "FAILURE", "Invitation required");
-    throw new ForbiddenException(
-        "Public registration is closed. Ask a club administrator for an invitation.");
+        user.getId(),
+        auditId,
+        ipAddress,
+        "REGISTER",
+        user.getId(),
+        username,
+        "Member account registered",
+        "SUCCESS",
+        null);
+    return new AuthResponse(
+        jwtTokenProvider.generateToken(user),
+        "Bearer",
+        jwtTokenProvider.getExpirationSeconds(),
+        toSummary(user));
+  }
+
+  private ConflictException failRegister(String auditId, String ipAddress, String reason) {
+    auditLogService.log(
+        null, auditId, ipAddress, "REGISTER", null, auditId, reason, "FAILURE", reason);
+    return new ConflictException(reason);
   }
 
   @Transactional
   public AuthResponse login(LoginRequest request, String ipAddress) {
-    User user =
-        userRepository
-            .findByEmail(request.email())
-            .orElse(null);
+    User user = findLoginUser(request.email()).orElse(null);
 
     if (user == null || !passwordEncoder.matches(request.password(), user.getPasswordHash())) {
       auditLogService.log(
@@ -116,6 +184,29 @@ public class AuthService {
         null);
     return new AuthResponse(
         token, "Bearer", jwtTokenProvider.getExpirationSeconds(), toSummary(user));
+  }
+
+  private Optional<User> findLoginUser(String identifier) {
+    String value = identifier == null ? "" : identifier.trim();
+    Optional<User> byEmail = userRepository.findByEmail(value);
+    if (byEmail.isPresent()) return byEmail;
+    Optional<User> byUsername = userRepository.findByUsernameIgnoreCase(value);
+    if (byUsername.isPresent()) return byUsername;
+    return userRepository.findByPhone(value);
+  }
+
+  private static String blankToNull(String value) {
+    if (value == null || value.isBlank()) return null;
+    return value.trim();
+  }
+
+  private static String[] splitName(String fullName) {
+    int space = fullName.indexOf(' ');
+    if (space < 0) return new String[] {fullName, fullName};
+    String first = fullName.substring(0, space).trim();
+    String last = fullName.substring(space + 1).trim();
+    if (last.isEmpty()) last = first;
+    return new String[] {first, last};
   }
 
   public UserSummary toSummary(User user) {

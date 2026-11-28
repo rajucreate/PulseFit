@@ -8,5 +8,7 @@ public interface MemberRepository extends JpaRepository<Member, Long> {
 
   boolean existsByEmailAndIdNot(String email, Long id);
 
+  boolean existsByContact(String contact);
+
   java.util.Optional<Member> findByEmail(String email);
 }

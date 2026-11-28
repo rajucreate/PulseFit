@@ -2,7 +2,6 @@ package com.pulsefit.auth.controller;
 
 import com.pulsefit.auth.dto.*;
 import com.pulsefit.auth.service.AuthService;
-import com.pulsefit.auth.service.MemberClaimService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -14,11 +13,9 @@ import org.springframework.web.bind.annotation.*;
 public class AuthController {
 
   private final AuthService authService;
-  private final MemberClaimService memberClaimService;
 
-  public AuthController(AuthService authService, MemberClaimService memberClaimService) {
+  public AuthController(AuthService authService) {
     this.authService = authService;
-    this.memberClaimService = memberClaimService;
   }
 
   @PostMapping("/register")
@@ -56,19 +53,6 @@ public class AuthController {
       throw new IllegalArgumentException("User not authenticated");
     }
     return authService.refresh(userId, authentication.getName(), getClientIp(httpRequest));
-  }
-
-  @PostMapping("/claim/initiate")
-  public ClaimInitiateResponse initiateClaim(
-      @Valid @RequestBody ClaimInitiateRequest request, HttpServletRequest httpRequest) {
-    return memberClaimService.initiateClaim(request, getClientIp(httpRequest));
-  }
-
-  @PostMapping("/claim/complete")
-  @ResponseStatus(HttpStatus.CREATED)
-  public AuthResponse completeClaim(
-      @Valid @RequestBody ClaimCompleteRequest request, HttpServletRequest httpRequest) {
-    return memberClaimService.completeClaim(request, getClientIp(httpRequest));
   }
 
   private String getClientIp(HttpServletRequest request) {

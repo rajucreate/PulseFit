@@ -5,7 +5,9 @@ import com.pulsefit.member.exception.ResourceNotFoundException;
 import com.pulsefit.member.model.Member;
 import com.pulsefit.member.repository.MemberRepository;
 import java.util.List;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 @Service
 public class MemberService {
@@ -15,8 +17,31 @@ public class MemberService {
     this.repository = repository;
   }
 
+  public MemberResponse register(RegisterMemberRequest request) {
+    String email = blankToNull(request.email());
+    if (email != null && repository.existsByEmail(email)) {
+      throw new ResponseStatusException(HttpStatus.CONFLICT, "Email is already registered");
+    }
+    if (repository.existsByContact(request.contact())) {
+      throw new ResponseStatusException(HttpStatus.CONFLICT, "Phone number is already registered");
+    }
+    Member member =
+        new Member(
+            request.name().trim(),
+            email,
+            request.contact().trim(),
+            request.dateOfBirth(),
+            com.pulsefit.member.model.MemberStatus.ACTIVE);
+    member.applyBodyMetrics(
+        blankToNull(request.gender()),
+        request.heightCm(),
+        request.weightKg(),
+        BmiCalculator.calculate(request.weightKg(), request.heightCm()));
+    return response(repository.save(member));
+  }
+
   public MemberResponse create(MemberRequest request) {
-    if (repository.existsByEmail(request.email())) {
+    if (request.email() != null && repository.existsByEmail(request.email())) {
       throw new IllegalArgumentException("Email already in use: " + request.email());
     }
     return response(
@@ -77,6 +102,15 @@ public class MemberService {
         m.getContact(),
         m.getDateOfBirth(),
         m.getStatus(),
-        m.getCreatedAt());
+        m.getCreatedAt(),
+        m.getGender(),
+        m.getHeightCm(),
+        m.getWeightKg(),
+        m.getBmi());
+  }
+
+  private static String blankToNull(String value) {
+    if (value == null || value.isBlank()) return null;
+    return value.trim();
   }
 }

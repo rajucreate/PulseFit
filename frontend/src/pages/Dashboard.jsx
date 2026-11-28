@@ -78,7 +78,7 @@ export default function Dashboard() {
       {!loading && data?.unlinked ? (
         <div className="panel">
           <h2>Profile not linked yet</h2>
-          <p className="lede">This account has no member id. Ask the desk to attach a profile, or claim one if staff already created it.</p>
+          <p className="lede">This account has no member profile yet. Register a new account, or ask the desk to attach an existing profile.</p>
           <Link className="btn btn-primary" to="/plans">Browse plans</Link>
         </div>
       ) : null}
