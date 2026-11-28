@@ -6,6 +6,7 @@ import static org.mockito.Mockito.*;
 
 import com.pulsefit.auth.client.MemberDto;
 import com.pulsefit.auth.client.MemberServiceClient;
+import com.pulsefit.auth.client.TrainerBootstrapClient;
 import com.pulsefit.auth.dto.*;
 import com.pulsefit.auth.exception.*;
 import com.pulsefit.auth.model.Role;
@@ -32,6 +33,7 @@ class AuthServiceTest {
   @Mock private UserRepository userRepository;
   @Mock private PasswordEncoder passwordEncoder;
   @Mock private MemberServiceClient memberServiceClient;
+  @Mock private TrainerBootstrapClient trainerBootstrapClient;
   @Mock private com.pulsefit.auth.repository.AuditLogRepository auditLogRepository;
 
   private JwtTokenProvider jwtTokenProvider;
@@ -51,7 +53,7 @@ class AuthServiceTest {
     auditLogService = new AuditLogService(auditLogRepository);
     authService =
         new AuthService(
-            userRepository, passwordEncoder, jwtTokenProvider, memberServiceClient, auditLogService);
+            userRepository, passwordEncoder, jwtTokenProvider, memberServiceClient, trainerBootstrapClient, auditLogService);
   }
 
   @Test

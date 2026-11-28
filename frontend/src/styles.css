@@ -250,10 +250,18 @@ select {
 .demo-card p { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
 .demo-card code { font-family: ui-monospace, Consolas, monospace; font-size: 0.92rem; }
 
-.calendar { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 12px; }
-.cal-label, .cal-day { text-align: center; font-size: 0.85rem; }
-.cal-day { border-radius: 8px; padding: 8px 0; background: var(--paper); }
-.cal-day.marked { background: var(--good-bg); color: var(--good); font-weight: 700; }
+.session-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+.session {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px;
+  background: var(--paper);
+}
+.session p { color: var(--muted); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em; }
+.session strong { display: block; font-size: 1.35rem; margin: 6px 0 4px; }
+.session span { color: var(--muted); font-size: 0.9rem; }
+.session.done { background: var(--good-bg); border-color: transparent; }
+.session.wait { background: var(--warn-bg); border-color: transparent; }
 .checkout-card .price { font-family: var(--display); font-size: 2.4rem; margin: 8px 0; }
 .scrim { display: none; }
 
@@ -280,7 +288,7 @@ select {
   }
   .menu-btn { display: inline-flex; }
   .content { padding: 22px 16px 48px; }
-  .stat-grid, .stat-grid.four, .card-grid, .form-grid, .auth-screen, .split, .checkin-form { grid-template-columns: 1fr; }
+  .stat-grid, .stat-grid.four, .card-grid, .form-grid, .auth-screen, .split, .checkin-form, .session-grid { grid-template-columns: 1fr; }
   .page-head { flex-direction: column; align-items: flex-start; }
   .auth-hero { min-height: unset; padding: 22px 20px 4px; }
   .auth-hero h1 { font-size: 2rem; max-width: 18ch; margin-top: 8px; }

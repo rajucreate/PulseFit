@@ -2,6 +2,7 @@ package com.pulsefit.auth.service;
 
 import com.pulsefit.auth.client.MemberServiceClient;
 import com.pulsefit.auth.client.RegisterMemberRequest;
+import com.pulsefit.auth.client.TrainerBootstrapClient;
 import com.pulsefit.auth.dto.*;
 import com.pulsefit.auth.exception.*;
 import com.pulsefit.auth.model.Role;
@@ -21,6 +22,7 @@ public class AuthService {
   private final PasswordEncoder passwordEncoder;
   private final JwtTokenProvider jwtTokenProvider;
   private final MemberServiceClient memberServiceClient;
+  private final TrainerBootstrapClient trainerBootstrapClient;
   private final AuditLogService auditLogService;
 
   public AuthService(
@@ -28,11 +30,13 @@ public class AuthService {
       PasswordEncoder passwordEncoder,
       JwtTokenProvider jwtTokenProvider,
       MemberServiceClient memberServiceClient,
+      TrainerBootstrapClient trainerBootstrapClient,
       AuditLogService auditLogService) {
     this.userRepository = userRepository;
     this.passwordEncoder = passwordEncoder;
     this.jwtTokenProvider = jwtTokenProvider;
     this.memberServiceClient = memberServiceClient;
+    this.trainerBootstrapClient = trainerBootstrapClient;
     this.auditLogService = auditLogService;
   }
 
@@ -89,6 +93,7 @@ public class AuthService {
     user.setUsername(username);
     user.setPhone(phone);
     userRepository.save(user);
+    assignTrainee(user);
 
     auditLogService.log(
         user.getId(),
@@ -133,6 +138,7 @@ public class AuthService {
       throw new ForbiddenException("Account is disabled. Please contact administrator.");
     }
 
+    assignTrainee(user);
     String token = jwtTokenProvider.generateToken(user);
     auditLogService.log(
         user.getId(), user.getEmail(), ipAddress, "LOGIN",
@@ -184,6 +190,26 @@ public class AuthService {
         null);
     return new AuthResponse(
         token, "Bearer", jwtTokenProvider.getExpirationSeconds(), toSummary(user));
+  }
+
+  private void assignTrainee(User user) {
+    if (user == null || user.getRole() != Role.MEMBER || user.getMemberId() == null) {
+      return;
+    }
+    try {
+      trainerBootstrapClient.autoAssign(new TrainerBootstrapClient.AssignRequest(user.getMemberId()));
+    } catch (RuntimeException ex) {
+      auditLogService.log(
+          user.getId(),
+          user.getEmail(),
+          null,
+          "TRAINER_ASSIGN",
+          user.getMemberId(),
+          String.valueOf(user.getMemberId()),
+          "Automatic trainee assignment skipped",
+          "FAILURE",
+          ex.getMessage());
+    }
   }
 
   private Optional<User> findLoginUser(String identifier) {
