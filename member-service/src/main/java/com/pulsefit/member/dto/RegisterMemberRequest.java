@@ -13,7 +13,7 @@ public record RegisterMemberRequest(
     @NotBlank String name,
     String email,
     @NotBlank @Pattern(regexp = "^[0-9]{10}$") String contact,
-    @NotNull @PastOrPresent LocalDate dateOfBirth,
+    @PastOrPresent LocalDate dateOfBirth,
     String gender,
     @NotNull @DecimalMin("50") @DecimalMax("250") BigDecimal heightCm,
     @NotNull @DecimalMin("2") @DecimalMax("300") BigDecimal weightKg

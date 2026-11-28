@@ -31,6 +31,13 @@ public class AuthController {
     return authService.login(request, getClientIp(httpRequest));
   }
 
+  @PostMapping("/password-change")
+  public InvitationDtos.MessageResponse changePassword(
+      @Valid @RequestBody PasswordChangeRequest request, Authentication authentication) {
+    Long userId = (Long) authentication.getPrincipal();
+    return authService.changePassword(userId, request);
+  }
+
   @PostMapping("/logout")
   @ResponseStatus(HttpStatus.NO_CONTENT)
   public void logout(Authentication authentication, HttpServletRequest httpRequest) {

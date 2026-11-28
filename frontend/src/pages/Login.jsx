@@ -20,8 +20,8 @@ export default function Login() {
     setError('');
     setPending(true);
     try {
-      await login(email.trim(), password);
-      navigate(location.state?.from || '/', { replace: true });
+      const signedIn = await login(email.trim(), password);
+      navigate(signedIn?.mustChangePassword ? '/password-change' : (location.state?.from || '/'), { replace: true });
     } catch (err) {
       setError(errorText(err));
     } finally {

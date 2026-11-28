@@ -45,6 +45,18 @@ public class User {
   @Column(name = "token_version", nullable = false)
   private Long tokenVersion = 1L;
 
+  @Column(name = "must_change_password")
+  private Boolean mustChangePassword = false;
+
+  @Column(name = "initial_password_expires_at")
+  private LocalDateTime initialPasswordExpiresAt;
+
+  @Column(name = "failed_login_attempts")
+  private Integer failedLoginAttempts = 0;
+
+  @Column(name = "locked_until")
+  private LocalDateTime lockedUntil;
+
   @Column(nullable = false)
   private LocalDateTime createdAt;
 
@@ -123,5 +135,19 @@ public class User {
 
   public LocalDateTime getCreatedAt() { return createdAt; }
   public LocalDateTime getUpdatedAt() { return updatedAt; }
+
+  public boolean isMustChangePassword() { return Boolean.TRUE.equals(mustChangePassword); }
+  public void setMustChangePassword(boolean mustChangePassword) { this.mustChangePassword = mustChangePassword; }
+
+  public LocalDateTime getInitialPasswordExpiresAt() { return initialPasswordExpiresAt; }
+  public void setInitialPasswordExpiresAt(LocalDateTime initialPasswordExpiresAt) {
+    this.initialPasswordExpiresAt = initialPasswordExpiresAt;
+  }
+
+  public int getFailedLoginAttempts() { return failedLoginAttempts == null ? 0 : failedLoginAttempts; }
+  public void setFailedLoginAttempts(int failedLoginAttempts) { this.failedLoginAttempts = failedLoginAttempts; }
+
+  public LocalDateTime getLockedUntil() { return lockedUntil; }
+  public void setLockedUntil(LocalDateTime lockedUntil) { this.lockedUntil = lockedUntil; }
 }
 

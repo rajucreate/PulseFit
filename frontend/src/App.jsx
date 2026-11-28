@@ -7,6 +7,8 @@ import AcceptInvite from './pages/AcceptInvite';
 import Dashboard from './pages/Dashboard';
 import ForgotPassword from './pages/ForgotPassword';
 import Invitations from './pages/Invitations';
+import MemberInvitation from './pages/MemberInvitation';
+import ChangePassword from './pages/ChangePassword';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import Members from './pages/Members';
@@ -26,11 +28,15 @@ function RequireAuth({ children }) {
   const { user } = useAuth();
   const location = useLocation();
   if (!user) return <Navigate to="/login" replace state={{ from: location.pathname }} />;
+  if (user.mustChangePassword && location.pathname !== '/password-change') {
+    return <Navigate to="/password-change" replace />;
+  }
   return children;
 }
 
 function GuestOnly({ children }) {
   const { user } = useAuth();
+  if (user?.mustChangePassword) return <Navigate to="/password-change" replace />;
   if (user) return <Navigate to="/" replace />;
   return children;
 }
@@ -50,6 +56,7 @@ export default function App() {
       <Route path="/reset/:token" element={<ResetPassword />} />
       <Route path="/invite/:token" element={<AcceptInvite />} />
       <Route path="/claim" element={<Navigate to="/register" replace />} />
+      <Route path="/password-change" element={<RequireAuth><ChangePassword /></RequireAuth>} />
       <Route
         element={
           <RequireAuth>
@@ -70,6 +77,7 @@ export default function App() {
         <Route path="trainers" element={<RequireRole roles={['MEMBER', 'STAFF', 'ADMIN']}><Trainers /></RequireRole>} />
         <Route path="reports" element={<RequireRole roles={['STAFF', 'ADMIN']}><Reports /></RequireRole>} />
         <Route path="invitations" element={<RequireRole roles={['ADMIN']}><Invitations /></RequireRole>} />
+        <Route path="member-invitations" element={<RequireRole roles={['ADMIN']}><MemberInvitation /></RequireRole>} />
         <Route path="team" element={<RequireRole roles={['ADMIN']}><Team /></RequireRole>} />
         <Route path="audit" element={<RequireRole roles={['ADMIN']}><Audit /></RequireRole>} />
       </Route>

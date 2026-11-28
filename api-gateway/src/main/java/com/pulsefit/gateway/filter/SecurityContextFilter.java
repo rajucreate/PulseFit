@@ -102,6 +102,15 @@ public class SecurityContextFilter implements WebFilter, Ordered {
                     "Token has been revoked or user account is disabled.");
               }
 
+              if (Boolean.TRUE.equals(claims.get("mustChangePassword", Boolean.class))
+                  && !allowedDuringPasswordChange(path, method)) {
+                return onError(
+                    exchange,
+                    HttpStatus.FORBIDDEN,
+                    "PASSWORD_CHANGE_REQUIRED",
+                    "Change your password before continuing.");
+              }
+
               // 5. Gateway Route Authorization
               if (!isAuthorized(path, method, role)) {
                 return onError(
@@ -156,6 +165,7 @@ public class SecurityContextFilter implements WebFilter, Ordered {
     if (path.startsWith("/api/auth/users")
         || path.startsWith("/api/auth/invitations")
         || path.startsWith("/api/auth/audit-logs")
+        || path.startsWith("/api/auth/member-invitations")
         || (path.startsWith("/api/plans") && !HttpMethod.GET.equals(method))
         || (HttpMethod.DELETE.equals(method) && (path.startsWith("/api/members/") || path.startsWith("/api/subscriptions/")))) {
       return "ADMIN".equalsIgnoreCase(role);
@@ -219,6 +229,12 @@ public class SecurityContextFilter implements WebFilter, Ordered {
 
     // Member self-service and operations
     return true;
+  }
+
+  private boolean allowedDuringPasswordChange(String path, HttpMethod method) {
+    if (HttpMethod.POST.equals(method) && "/api/auth/password-change".equals(path)) return true;
+    if (HttpMethod.POST.equals(method) && "/api/auth/logout".equals(path)) return true;
+    return HttpMethod.GET.equals(method) && "/api/auth/me".equals(path);
   }
 
   private boolean traineeAllowed(String path, HttpMethod method) {

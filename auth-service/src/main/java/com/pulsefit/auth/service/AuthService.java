@@ -10,6 +10,7 @@ import com.pulsefit.auth.model.User;
 import com.pulsefit.auth.repository.UserRepository;
 import com.pulsefit.auth.security.JwtTokenProvider;
 import feign.FeignException;
+import java.time.LocalDateTime;
 import java.util.Optional;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -121,12 +122,23 @@ public class AuthService {
   @Transactional
   public AuthResponse login(LoginRequest request, String ipAddress) {
     User user = findLoginUser(request.email()).orElse(null);
+    if (user != null && user.getLockedUntil() != null && user.getLockedUntil().isAfter(LocalDateTime.now())) {
+      throw new UnauthorizedException("Too many failed attempts. Try again later.");
+    }
+    if (user != null && user.getLockedUntil() != null) {
+      user.setLockedUntil(null);
+      user.setFailedLoginAttempts(0);
+    }
 
     if (user == null || !passwordEncoder.matches(request.password(), user.getPasswordHash())) {
+      if (user != null) registerFailedLogin(user);
       auditLogService.log(
           null, request.email(), ipAddress, "LOGIN",
           user != null ? user.getId() : null, request.email(),
           "Invalid credentials login attempt", "FAILURE", "Invalid email or password");
+      if (user != null && user.getLockedUntil() != null && user.getLockedUntil().isAfter(LocalDateTime.now())) {
+        throw new UnauthorizedException("Too many failed attempts. Try again later.");
+      }
       throw new UnauthorizedException("Invalid email or password");
     }
 
@@ -138,6 +150,16 @@ public class AuthService {
       throw new ForbiddenException("Account is disabled. Please contact administrator.");
     }
 
+    if (user.isMustChangePassword()
+        && user.getInitialPasswordExpiresAt() != null
+        && user.getInitialPasswordExpiresAt().isBefore(LocalDateTime.now())) {
+      throw new ForbiddenException(
+          "Initial password has expired. Ask an administrator to resend the invitation.");
+    }
+
+    user.setFailedLoginAttempts(0);
+    user.setLockedUntil(null);
+    userRepository.save(user);
     assignTrainee(user);
     String token = jwtTokenProvider.generateToken(user);
     auditLogService.log(
@@ -147,6 +169,69 @@ public class AuthService {
 
     return new AuthResponse(
         token, "Bearer", jwtTokenProvider.getExpirationSeconds(), toSummary(user));
+  }
+
+  @Transactional
+  public InvitationDtos.MessageResponse changePassword(Long userId, PasswordChangeRequest request) {
+    User user =
+        userRepository
+            .findById(userId)
+            .orElseThrow(() -> new ResourceNotFoundException("User not found: " + userId));
+    if (!user.isMustChangePassword()) {
+      throw new BadRequestException("Password change is not required.");
+    }
+    if (!passwordEncoder.matches(request.currentPassword(), user.getPasswordHash())) {
+      throw new UnauthorizedException("Current password is incorrect.");
+    }
+    if (!request.newPassword().equals(request.confirmPassword())) {
+      throw new BadRequestException("New password and confirmation do not match.");
+    }
+    if (!acceptableNewPassword(request.newPassword())) {
+      throw new BadRequestException(
+          "New password must be at least 8 characters and include letters and numbers.");
+    }
+    if (passwordEncoder.matches(request.newPassword(), user.getPasswordHash())) {
+      throw new BadRequestException("New password must be different from the initial password.");
+    }
+    user.setPasswordHash(passwordEncoder.encode(request.newPassword()));
+    user.setMustChangePassword(false);
+    user.setInitialPasswordExpiresAt(null);
+    user.setFailedLoginAttempts(0);
+    user.setLockedUntil(null);
+    user.incrementTokenVersion();
+    userRepository.save(user);
+    auditLogService.log(
+        user.getId(),
+        user.getEmail(),
+        null,
+        "PASSWORD_CHANGE",
+        user.getId(),
+        user.getUsername(),
+        "Initial password replaced",
+        "SUCCESS",
+        null);
+    return new InvitationDtos.MessageResponse("Password updated. Sign in again with the new password.");
+  }
+
+  private void registerFailedLogin(User user) {
+    int attempts = user.getFailedLoginAttempts() + 1;
+    user.setFailedLoginAttempts(attempts);
+    if (attempts >= 5) {
+      user.setLockedUntil(LocalDateTime.now().plusMinutes(15));
+    }
+    userRepository.save(user);
+  }
+
+  private static boolean acceptableNewPassword(String password) {
+    if (password == null || password.length() < 8) return false;
+    boolean letter = false;
+    boolean digit = false;
+    for (int i = 0; i < password.length(); i++) {
+      char c = password.charAt(i);
+      if (Character.isLetter(c)) letter = true;
+      if (Character.isDigit(c)) digit = true;
+    }
+    return letter && digit;
   }
 
   @Transactional
@@ -244,7 +329,8 @@ public class AuthService {
         user.getRole(),
         user.getMemberId(),
         user.isEnabled(),
-        user.getTokenVersion());
+        user.getTokenVersion(),
+        user.isMustChangePassword());
   }
 }
 

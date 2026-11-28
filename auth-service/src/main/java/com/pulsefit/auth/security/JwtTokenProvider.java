@@ -64,6 +64,7 @@ public class JwtTokenProvider {
         .subject(user.getId().toString())
         .claim("role", user.getRole().name())
         .claim("ver", user.getTokenVersion())
+        .claim("mustChangePassword", user.isMustChangePassword())
         .issuedAt(now)
         .expiration(expiry)
         .signWith(privateKey, Jwts.SIG.RS256);

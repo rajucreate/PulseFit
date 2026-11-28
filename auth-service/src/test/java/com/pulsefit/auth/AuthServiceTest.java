@@ -164,6 +164,56 @@ class AuthServiceTest {
   }
 
   @Test
+  void login_FifthFailureLocksTheAccount() {
+    LoginRequest req = new LoginRequest("user@pulsefit.com", "WrongPassword");
+    User user = new User("user@pulsefit.com", "hashed_pw", "John", "Doe", Role.MEMBER, 50L);
+    when(userRepository.findByEmail("user@pulsefit.com")).thenReturn(Optional.of(user));
+    when(passwordEncoder.matches("WrongPassword", "hashed_pw")).thenReturn(false);
+
+    for (int i = 0; i < 4; i++) {
+      assertThrows(UnauthorizedException.class, () -> authService.login(req, "127.0.0.1"));
+    }
+    UnauthorizedException locked = assertThrows(UnauthorizedException.class, () -> authService.login(req, "127.0.0.1"));
+    assertEquals("Too many failed attempts. Try again later.", locked.getMessage());
+    assertEquals(5, user.getFailedLoginAttempts());
+  }
+
+  @Test
+  void login_ExpiredInitialPasswordIsRejected() {
+    LoginRequest req = new LoginRequest("user@pulsefit.com", "Password123!");
+    User user = new User("user@pulsefit.com", "hashed_pw", "John", "Doe", Role.MEMBER, 50L);
+    user.setMustChangePassword(true);
+    user.setInitialPasswordExpiresAt(java.time.LocalDateTime.now().minusHours(1));
+    when(userRepository.findByEmail("user@pulsefit.com")).thenReturn(Optional.of(user));
+    when(passwordEncoder.matches("Password123!", "hashed_pw")).thenReturn(true);
+
+    ForbiddenException ex = assertThrows(ForbiddenException.class, () -> authService.login(req, "127.0.0.1"));
+    assertTrue(ex.getMessage().contains("expired"));
+  }
+
+  @Test
+  void changePassword_RejectsTheInitialPasswordAndThenAcceptsANewOne() {
+    org.springframework.security.crypto.password.PasswordEncoder real =
+        new org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder(4);
+    User user = new User("user@pulsefit.com", real.encode("raju3210"), "Raju", "Kumar", Role.MEMBER, 4L);
+    user.setId(8L);
+    user.setUsername("raju");
+    user.setMustChangePassword(true);
+    when(userRepository.findById(8L)).thenReturn(Optional.of(user));
+    when(passwordEncoder.matches(any(), any())).thenAnswer(invocation -> real.matches(invocation.getArgument(0), invocation.getArgument(1)));
+    when(passwordEncoder.encode(any())).thenAnswer(invocation -> real.encode(invocation.getArgument(0)));
+
+    assertThrows(
+        BadRequestException.class,
+        () -> authService.changePassword(8L, new PasswordChangeRequest("raju3210", "raju3210", "raju3210")));
+
+    authService.changePassword(8L, new PasswordChangeRequest("raju3210", "Newpass12", "Newpass12"));
+    assertFalse(user.isMustChangePassword());
+    assertTrue(real.matches("Newpass12", user.getPasswordHash()));
+    assertFalse(real.matches("raju3210", user.getPasswordHash()));
+  }
+
+  @Test
   void login_DisabledAccount_ThrowsForbidden() {
     LoginRequest req = new LoginRequest("disabled@pulsefit.com", "Password123!");
     User user = new User("disabled@pulsefit.com", "hashed_pw", "Disabled", "User", Role.MEMBER, 50L);

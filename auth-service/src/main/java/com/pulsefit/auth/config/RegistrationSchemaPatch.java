@@ -21,6 +21,7 @@ public class RegistrationSchemaPatch implements ApplicationRunner {
   public void run(ApplicationArguments args) throws Exception {
     try (Connection connection = dataSource.getConnection()) {
       ScriptUtils.executeSqlScript(connection, new ClassPathResource("db/V20261128__registration_profile.sql"));
+      ScriptUtils.executeSqlScript(connection, new ClassPathResource("db/V20261128__member_invitation.sql"));
     }
   }
 }

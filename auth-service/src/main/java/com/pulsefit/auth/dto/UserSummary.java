@@ -10,6 +10,7 @@ public record UserSummary(
     Role role,
     Long memberId,
     boolean enabled,
-    Long tokenVersion
+    Long tokenVersion,
+    boolean mustChangePassword
 ) {}
 

@@ -144,7 +144,11 @@ class GatewaySecurityTest {
     assertEquals(
         false,
         ReflectionTestUtils.invokeMethod(
-            filter, "isAuthorized", "/api/members", HttpMethod.GET, "MEMBER"));
+            filter, "isAuthorized", "/api/auth/member-invitations", HttpMethod.POST, "STAFF"));
+    assertEquals(
+        true,
+        ReflectionTestUtils.invokeMethod(
+            filter, "isAuthorized", "/api/auth/member-invitations", HttpMethod.POST, "ADMIN"));
   }
 
   private boolean authorized(String path, HttpMethod method) {
