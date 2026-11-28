@@ -23,6 +23,14 @@ import Notifications from './pages/Notifications';
 import Payments from './pages/Payments';
 import Checkout from './pages/Checkout';
 import CheckoutResult from './pages/CheckoutResult';
+import AnalyticsLayout from './pages/analytics/AnalyticsLayout';
+import AnalyticsOverview from './pages/analytics/AnalyticsOverview';
+import RevenueAnalytics from './pages/analytics/RevenueAnalytics';
+import MemberAnalytics from './pages/analytics/MemberAnalytics';
+import SubscriptionAnalytics from './pages/analytics/SubscriptionAnalytics';
+import AttendanceAnalytics from './pages/analytics/AttendanceAnalytics';
+import TrainerAnalytics from './pages/analytics/TrainerAnalytics';
+import FacilityAnalytics from './pages/analytics/FacilityAnalytics';
 
 function RequireAuth({ children }) {
   const { user } = useAuth();
@@ -76,6 +84,22 @@ export default function App() {
         <Route path="notifications" element={<RequireRole roles={['MEMBER', 'STAFF', 'ADMIN']}><Notifications /></RequireRole>} />
         <Route path="trainers" element={<RequireRole roles={['MEMBER', 'STAFF', 'ADMIN']}><Trainers /></RequireRole>} />
         <Route path="reports" element={<RequireRole roles={['STAFF', 'ADMIN']}><Reports /></RequireRole>} />
+        <Route
+          path="admin/analytics"
+          element={
+            <RequireRole roles={['ADMIN']}>
+              <AnalyticsLayout />
+            </RequireRole>
+          }
+        >
+          <Route index element={<AnalyticsOverview />} />
+          <Route path="revenue" element={<RevenueAnalytics />} />
+          <Route path="members" element={<MemberAnalytics />} />
+          <Route path="subscriptions" element={<SubscriptionAnalytics />} />
+          <Route path="attendance" element={<AttendanceAnalytics />} />
+          <Route path="trainers" element={<TrainerAnalytics />} />
+          <Route path="facilities" element={<FacilityAnalytics />} />
+        </Route>
         <Route path="invitations" element={<RequireRole roles={['ADMIN']}><Invitations /></RequireRole>} />
         <Route path="member-invitations" element={<RequireRole roles={['ADMIN']}><MemberInvitation /></RequireRole>} />
         <Route path="team" element={<RequireRole roles={['ADMIN']}><Team /></RequireRole>} />

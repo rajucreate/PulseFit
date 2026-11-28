@@ -8,6 +8,9 @@ Set-Location $Root
 
 $JavaHome = $env:JAVA_HOME
 if (-not $JavaHome -or -not (Test-Path "$JavaHome\bin\java.exe")) {
+  $JavaHome = 'C:\Program Files\Microsoft\jdk-17.0.21.103-hotspot'
+}
+if (-not (Test-Path "$JavaHome\bin\java.exe")) {
   $JavaHome = 'C:\Program Files\Microsoft\jdk-17.0.20.101-hotspot'
 }
 $Java = Join-Path $JavaHome 'bin\java.exe'
