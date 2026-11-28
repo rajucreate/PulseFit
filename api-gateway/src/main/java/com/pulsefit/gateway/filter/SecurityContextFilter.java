@@ -152,6 +152,7 @@ public class SecurityContextFilter implements WebFilter, Ordered {
     if (path.startsWith("/api/auth/users")
         || path.startsWith("/api/auth/invitations")
         || path.startsWith("/api/auth/audit-logs")
+        || path.startsWith("/api/reports/analytics")
         || (path.startsWith("/api/plans") && !HttpMethod.GET.equals(method))
         || (HttpMethod.DELETE.equals(method) && (path.startsWith("/api/members/") || path.startsWith("/api/subscriptions/")))) {
       return "ADMIN".equalsIgnoreCase(role);
