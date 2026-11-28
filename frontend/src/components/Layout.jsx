@@ -17,6 +17,7 @@ const ICONS = {
   bell: 'M6 16V10a6 6 0 1 1 12 0v6l2 2H4l2-2zm4 3a2 2 0 0 0 4 0',
   trainer: 'M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM16 12a2 2 0 1 0 0-4M4 19a5 5 0 0 1 8-2',
   chart: 'M4 19V5m0 14h16M8 16v-4m4 4V8m4 8v-6',
+  analytics: 'M3 3v18h18M7 16l4-4 4 2 5-6M7 16h.01M11 12h.01M15 14h.01M20 8h.01',
 };
 
 function Icon({ name }) {
@@ -72,6 +73,7 @@ export default function Layout() {
     links.push({ to: '/reports', label: 'Reports', icon: 'chart' });
   }
   if (user?.role === 'ADMIN') {
+    links.push({ to: '/admin/analytics', label: 'Analytics', icon: 'analytics' });
     links.push({ to: '/invitations', label: 'Invitations', icon: 'members' });
     links.push({ to: '/team', label: 'Team', icon: 'team' });
     links.push({ to: '/audit', label: 'Audit log', icon: 'audit' });
