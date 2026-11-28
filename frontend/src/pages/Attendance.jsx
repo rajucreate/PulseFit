@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { api, errorText } from '../api';
 import { useAuth } from '../auth';
 import { Alert, Badge, Button, Empty, Field, PageHeader, Spinner, statusTone } from '../components/ui';
-import { byRecent, formatDate, formatDateTime, todayISO } from '../format';
+import { byRecent, displayName, formatDate, formatDateTime, todayISO } from '../format';
 
 function dayKey(value) {
   if (!value) return '';
@@ -31,19 +31,6 @@ function streakFrom(days, today) {
     cursor = shiftDay(cursor, -1);
   }
   return count;
-}
-
-function monthCells(month, marked) {
-  const [year, monthNumber] = month.split('-').map(Number);
-  const first = new Date(year, monthNumber - 1, 1);
-  const blanks = first.getDay();
-  const days = new Date(year, monthNumber, 0).getDate();
-  const cells = Array.from({ length: blanks }, () => null);
-  for (let day = 1; day <= days; day += 1) {
-    const key = `${month}-${String(day).padStart(2, '0')}`;
-    cells.push({ day, key, marked: marked.has(key) });
-  }
-  return cells;
 }
 
 export default function Attendance() {
@@ -157,8 +144,16 @@ export default function Attendance() {
   const granted = rows.filter((row) => row.accessStatus === 'GRANTED');
   const grantedDays = [...new Set(granted.map((row) => dayKey(row.checkInTime)))];
   const monthVisits = granted.filter((row) => dayKey(row.checkInTime).startsWith(month));
-  const todayVisit = rows.find((row) => dayKey(row.checkInTime) === today);
-  const cells = monthCells(month, new Set(grantedDays.filter((day) => day.startsWith(month))));
+  const subjectId = desk || trainee ? memberId : user.memberId;
+  const todayGranted = rows
+    .filter((row) => String(row.memberId) === String(subjectId) && dayKey(row.checkInTime) === today && row.accessStatus === 'GRANTED')
+    .sort((a, b) => new Date(a.checkInTime) - new Date(b.checkInTime));
+  const morningVisit = todayGranted[0] || null;
+  const eveningVisit = todayGranted[1] || null;
+  const eveningOpens = morningVisit ? new Date(new Date(morningVisit.checkInTime).getTime() + 6 * 60 * 60 * 1000) : null;
+  const waitingForEvening = Boolean(morningVisit && !eveningVisit && eveningOpens && Date.now() < eveningOpens.getTime());
+  const dayComplete = Boolean(eveningVisit);
+  const checkInBlocked = !trainee && (waitingForEvening || dayComplete);
   const pageSize = 8;
   const visible = filtered.slice(page * pageSize, page * pageSize + pageSize);
   const todayRows = rows.filter((row) => dayKey(row.checkInTime) === today);
@@ -175,12 +170,12 @@ export default function Attendance() {
       <PageHeader
         eyebrow="Floor"
         title="Attendance"
-        text={trainee ? 'Read-only check-in history for members assigned to you.' : 'Check-in records every attempt. Access is granted only when the attendance service finds a valid membership.'}
+        text="A valid membership allows one morning visit and one evening visit. Evening check-in opens 6 hours after the morning visit."
       />
       <Alert>{error}</Alert>
       {!showMember ? (
         <section className="stat-grid four">
-          <article className="stat"><p>Today</p><strong>{todayVisit ? todayVisit.accessStatus : 'Not yet'}</strong></article>
+          <article className="stat"><p>Today</p><strong>{dayComplete ? 'Morning + evening' : morningVisit ? 'Morning done' : 'Not yet'}</strong></article>
           <article className="stat"><p>This month</p><strong>{monthVisits.length}</strong><span>granted visits</span></article>
           <article className="stat"><p>All visits</p><strong>{granted.length}</strong></article>
           <article className="stat"><p>Streak</p><strong>{streakFrom(grantedDays, today)}</strong><span>consecutive days</span></article>
@@ -217,7 +212,7 @@ export default function Attendance() {
                 {members.map((member) => <option key={member.id} value={member.id}>{member.name}</option>)}
               </select>
             ) : (
-              <input value={user.memberId ? `Member ${user.memberId}` : 'No linked profile'} disabled />
+              <input value={user.memberId ? displayName(user) : 'No linked profile'} disabled />
             )}
           </Field>
           <Field label="Facility">
@@ -227,8 +222,8 @@ export default function Attendance() {
               ))}
             </select>
           </Field>
-          <Button type="submit" disabled={pending || !facilityId || (user.role === 'MEMBER' && !user.memberId)}>
-            {pending ? 'Recording…' : 'Check in'}
+          <Button type="submit" disabled={pending || checkInBlocked || !facilityId || (user.role === 'MEMBER' && !user.memberId)}>
+            {pending ? 'Recording…' : dayComplete ? 'Day complete' : waitingForEvening ? 'Evening locked' : morningVisit ? 'Evening check-in' : 'Morning check-in'}
           </Button>
         </form>
         {result ? (
@@ -241,19 +236,32 @@ export default function Attendance() {
             </p>
           </div>
         ) : null}
+        {waitingForEvening ? (
+          <p className="muted">Evening check-in opens at {eveningOpens.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}, six hours after the morning visit.</p>
+        ) : null}
+        {dayComplete ? (
+          <p className="muted">Morning and evening attendance are already recorded for today.</p>
+        ) : null}
       </section>
       )}
-      {!showMember ? (
+      {trainee ? null : (
         <section className="panel">
-          <h2>This month</h2>
-          <div className="calendar">
-            {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((label) => <span key={label} className="cal-label">{label}</span>)}
-            {cells.map((cell, index) => cell ? (
-              <span key={cell.key} className={cell.marked ? 'cal-day marked' : 'cal-day'}>{cell.day}</span>
-            ) : <span key={`blank-${index}`} />)}
+          <h2>Today's sessions</h2>
+          <div className="session-grid">
+            <article className={morningVisit ? 'session done' : 'session'}>
+              <p>Morning</p>
+              <strong>{morningVisit ? 'Recorded' : 'Open'}</strong>
+              <span>{morningVisit ? formatDateTime(morningVisit.checkInTime) : 'First visit of the day'}</span>
+            </article>
+            <article className={eveningVisit ? 'session done' : waitingForEvening ? 'session wait' : 'session'}>
+              <p>Evening</p>
+              <strong>{eveningVisit ? 'Recorded' : waitingForEvening ? 'Locked' : morningVisit ? 'Open' : 'After morning'}</strong>
+              <span>{eveningVisit ? formatDateTime(eveningVisit.checkInTime) : 'Opens 6 hours after morning check-in'}</span>
+            </article>
           </div>
         </section>
-      ) : (
+      )}
+      {showMember ? (
         <section className="card-grid">
           <section className="panel">
             <h2>Today by facility</h2>
@@ -280,7 +288,7 @@ export default function Attendance() {
             </div>
           </section>
         </section>
-      )}
+      ) : null}
       <form className="toolbar split" onSubmit={(event) => { event.preventDefault(); setPage(0); }}>
         <input type="date" value={from} onChange={(e) => { setFrom(e.target.value); setPage(0); }} />
         <input type="date" value={to} onChange={(e) => { setTo(e.target.value); setPage(0); }} />

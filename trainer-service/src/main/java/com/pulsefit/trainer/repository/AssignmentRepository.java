@@ -8,6 +8,8 @@ import org.springframework.data.jpa.repository.JpaRepository;
 public interface AssignmentRepository extends JpaRepository<TrainerAssignment, Long> {
   List<TrainerAssignment> findByTrainerId(Long trainerId);
 
+  long countByTrainerId(Long trainerId);
+
   List<TrainerAssignment> findByMemberId(Long memberId);
 
   Optional<TrainerAssignment> findByTrainerIdAndMemberId(Long trainerId, Long memberId);

@@ -1,11 +1,9 @@
 package com.pulsefit.auth.dto;
 
-import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 
 public record LoginRequest(
-    @NotBlank(message = "Email is required")
-    @Email(message = "Invalid email format")
+    @NotBlank(message = "Username, phone, or email is required")
     String email,
 
     @NotBlank(message = "Password is required")

@@ -34,7 +34,7 @@ export default function Dashboard() {
             if (!ignore) setData({ plans, memberView: true, unlinked: true });
             return;
           }
-          const [member, subscriptions, visits, validity, payments, notes, trainers] = await Promise.all([
+          const [member, subscriptions, visits, validity, payments, notes, trainers, trainerDirectory] = await Promise.all([
             api(`/api/members/${user.memberId}`),
             api(`/api/subscriptions/member/${user.memberId}`),
             api(`/api/attendance/member/${user.memberId}`),
@@ -42,9 +42,10 @@ export default function Dashboard() {
             optional(`/api/payments/member/${user.memberId}`),
             optional(`/api/notifications/member/${user.memberId}`),
             optional(`/api/trainers/member/${user.memberId}`),
+            optional('/api/trainers'),
           ]);
           if (!ignore) {
-            setData({ plans, member, subscriptions, visits, validity, payments, notes, trainers, memberView: true });
+            setData({ plans, member, subscriptions, visits, validity, payments, notes, trainers, trainerDirectory, memberView: true });
           }
           return;
         }
@@ -78,7 +79,7 @@ export default function Dashboard() {
       {!loading && data?.unlinked ? (
         <div className="panel">
           <h2>Profile not linked yet</h2>
-          <p className="lede">This account has no member id. Ask the desk to attach a profile, or claim one if staff already created it.</p>
+          <p className="lede">This account has no member profile yet. Register a new account, or ask the desk to attach an existing profile.</p>
           <Link className="btn btn-primary" to="/plans">Browse plans</Link>
         </div>
       ) : null}
@@ -105,7 +106,7 @@ function TraineeHome({ data }) {
       <section className="stat-grid">
         <article className="stat highlight">
           <p>Assigned members</p>
-          <strong>{members.length}</strong>
+          <strong>{members.length} / 5</strong>
           <span>linked to this trainee</span>
         </article>
         <article className="stat">
@@ -202,7 +203,15 @@ function MemberHome({ data }) {
         </div>
         <Extra label="Payments" section={data.payments} empty="No payments yet." render={(rows) => rows.slice(0, 3).map((row) => <p key={row.id}>{row.paymentStatus} · {row.transactionId}</p>)} />
         <Extra label="Notifications" section={data.notes} empty="No notices yet." render={(rows) => rows.slice(0, 3).map((row) => <p key={row.id}>{row.subject} · {row.status}</p>)} />
-        <Extra label="Trainer" section={data.trainers} empty="No trainer assigned." render={(rows) => rows.map((row) => <p key={row.id}>Trainer #{row.trainerId}</p>)} />
+        <Extra
+          label="Trainer"
+          section={data.trainers}
+          empty="No trainee is available. Each trainee can take up to 5 members."
+          render={(rows) => rows.map((row) => {
+            const coach = (data.trainerDirectory?.data || []).find((trainer) => trainer.id === row.trainerId);
+            return <p key={row.id}>{coach?.name || 'Assigned trainee'}</p>;
+          })}
+        />
       </section>
     </>
   );

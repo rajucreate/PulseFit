@@ -76,7 +76,7 @@ function Start-PulseService([string]$Name, [int]$Port) {
   $err = Join-Path $LogDir "$Name.err.log"
   Write-Host "Starting $Name (port $Port) ..."
   $p = Start-Process -FilePath $Java `
-    -ArgumentList @('-jar', $jar.FullName) `
+    -ArgumentList @('-jar', $jar.FullName, '--eureka.instance.prefer-ip-address=true', '--eureka.instance.ip-address=127.0.0.1') `
     -WorkingDirectory $workDir `
     -RedirectStandardOutput $out `
     -RedirectStandardError $err `

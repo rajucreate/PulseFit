@@ -13,5 +13,8 @@ public interface MemberServiceClient {
 
   @PostMapping("/api/members/internal/create")
   MemberDto createMember(@RequestBody CreateMemberRequest request);
+
+  @PostMapping("/api/members/internal/register")
+  MemberDto registerMember(@RequestBody RegisterMemberRequest request);
 }
 

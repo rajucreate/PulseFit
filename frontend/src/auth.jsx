@@ -66,24 +66,6 @@ export function AuthProvider({ children }) {
     return applyAuth(data);
   }
 
-  async function register(payload) {
-    const data = await api('/api/auth/register', {
-      method: 'POST',
-      auth: false,
-      body: payload,
-    });
-    return applyAuth(data);
-  }
-
-  async function completeClaim(payload) {
-    const data = await api('/api/auth/claim/complete', {
-      method: 'POST',
-      auth: false,
-      body: payload,
-    });
-    return applyAuth(data);
-  }
-
   async function logout() {
     try {
       await api('/api/auth/logout', { method: 'POST' });
@@ -97,8 +79,6 @@ export function AuthProvider({ children }) {
     user: session?.user ?? null,
     expiresAt: session?.expiresAt ?? null,
     login,
-    register,
-    completeClaim,
     logout,
   };
 
